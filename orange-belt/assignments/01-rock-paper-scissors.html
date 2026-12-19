@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>iCode - RPS Demo</title>
+        <style>
+            body {
+                margin: 0 auto;
+                width: 60%;
+                text-align: center;
+            }
+
+            h4 {
+                margin-bottom: 0;
+            }
+
+            h4 + p {
+                margin-top: 2px;
+            }
+        </style>
+    </head>
+    <body>
+        <h1>Rock Paper Scissors</h1>
+
+        <p>Pick rock, paper, or scissors.</p>
+        <button onclick="play_game('rock')">Rock</button>
+        <button onclick="play_game('paper')">Paper</button>
+        <button onclick="play_game('scissors')">Scissors</button>
+        <h4>Result:</h4>
+        <p id="result">Nothing has happened yet!</p>
+        <h4>Wins:</h4>
+        <p id="wins">0</p>
+
+        <script>
+            let choices = ["rock", "paper", "scissors"];
+            let wins = 0;
+            let message_out = "";
+            let result_color = "black";
+
+            /** CODE HERE - p and c are strings that can be three things,
+             * "rock", "paper", or "scissors". If p beats c, make `result`
+             * true. If p loses or ties with c, make result `false`. 
+             * 
+             * ### HINTS!
+             * 
+             * You can check if two Strings are the same or not with `==`, for example:
+             * - `let this_is_true = "dog" == "dog";` 
+             * - `let this_is_false = "dog" == "cat";`
+             * */
+            function did_player_win(player, computer) {
+                let p = player;
+                let c = computer;
+                let result = undefined;
+
+                // CODE HERE
+
+                return result;
+            }
+
+            /** Everytime a rock paper scissors game is played, update the page
+             * with the results and the new win score. */
+            function update_page() {
+                let wins_span = document.getElementById("wins");
+                wins_span.innerText = String(wins);
+
+                let result_p = document.getElementById("result");
+                result_p.innerText = message_out;
+                result_p.style.color = result_color;
+            }
+
+            /** Randomly choose rock, paper, or scissors for the computer */
+            function random_choice() {
+                let index = Math.floor(Math.random() * 3);
+                return choices[index];
+            }
+
+            /** Play a game of rock paper scissors */
+            function play_game(player) {
+                let computer = random_choice();
+                let choices = `You chose ${player}, the computer chose ${computer}.`;
+
+                try {
+                    let player_won = did_player_win(player, computer);
+                    
+                    if (typeof player_won !== "boolean") {
+                        result_color = "red";
+                        throw new TypeError("variable `player_won` must have a boolean (true or false) value.");
+                    }
+                    
+                    if (player_won) {
+                        result_color = "green";
+                        wins = wins + 1;
+                        message_out = "You won :))))"
+                    } else {
+                        result_color = "blue";
+                        message_out = "You did not win :(";
+                    }
+                    
+                    message_out = `${choices}\n\n ${message_out}`;
+                } catch (err) {
+                    message_out = `${choices}\n\n You have a bug!!! Double check your code. Error: ${err.message}`;
+                }
+
+                update_page();
+            }
+        </script>
+    </body>
+</html>
